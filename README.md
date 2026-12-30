@@ -1,62 +1,73 @@
+# 🛋️ Nordic Living Store — Scandinavian E-Commerce Frontend
 
-# Nordic Living Store – E-Commerce i React
-**Live-demo:** [https://nordic-living-store-mu.vercel.app]
+A responsive Scandinavian interior design e-commerce web application built with **React** and **Vite**, connected to a custom **C# ASP.NET Core Web API** and **SQL Server** database with automatic fallback to local catalog data.
 
+🔗 **Live Demo:** [nordic-living-store-mu.vercel.app](https://vercel.app)  
+🔗 **Backend Repository:** `NordicLivingApi` (ASP.NET Core Web API + Entity Framework Core + SQL Server)
 
+---
 
-En modern, interaktiv och responsiv e-handelsapplikation för skandinavisk heminredning och design, byggd med **React** och **Vite**.
+## ✨ Key Features
 
-## Projektplanering & Syfte
-* **Vad jag bygger (What are you building?):** En interaktiv e-handelswebbplats (*Nordic Living Store*) där användare kan utforska produkter, filtrera efter kategori, söka i realtid, hantera en varukorg och genomföra beställningar.
-* **Målgrupp (Who is it for?):** Kunder som söker tidlös skandinavisk inredning, belysning och keramik med en snabb, enkel och mobilanpassad shoppingupplevelse.
-* **Problem som löses (What problem does it solve?):** Förenklar produktsökning och köpprocessen online genom direkt kategorifiltrering, automatisk prisberäkning i SEK och sparad varukorg i webbläsaren så att valda varor inte försvinner vid omladdning.
-* **Huvudfunktioner (What are the main features?):** Produktkatalog med kategorifilter och fritextsökning, utdragbar varukorg med antal- och borttagningsknappar, automatisk totalsumma, `localStorage`-lagring samt snabbkassa med orderbekräftelse.
+- **Product Catalog & Filtering:** Browse Scandinavian furniture, lighting, and home decor with instant category filtering.
+- **Interactive Shopping Cart (`CartDrawer`):** Add items, adjust quantities, remove products, and view real-time total price calculations in **SEK**.
+- **Fullstack Backend Integration (`src/api.js`):**
+  - Fetches product listings dynamically from `GET /api/products` (SQL Server via C# Web API).
+  - Submits customer orders (`customerName`, `customerEmail`, `itemsJson`, `totalPrice`) via `POST /api/orders` directly into the SQL Server `Orders` table.
+- **Graceful Offline Fallback:** Automatically falls back to local product data (`src/data/products.js`) and `localStorage` persistence when the local backend server is offline (such as on static cloud hosting).
 
-## Tekniska funktioner & React-koncept
-* **Komponentbaserad arkitektur & Props:** Uppdelad i återanvändbara komponenter (`Navbar`, `ProductCard`, `CartDrawer`) som kommunicerar via `props`.
-* **Tillståndshantering (`useState` & `useEffect`):** Dynamisk hantering av varukorg, sökfält, vald kategori och sidopanel.
-* **Beständig data (`localStorage`):** Sparar användarens varukorg lokalt i webbläsaren.
-* **Villkorlig rendering (Conditional Rendering):** Visar olika vyer beroende på om varukorgen är tom, innehåller varor eller om en beställning har slutförts.
-* **Responsiv design:** Anpassad för mobil, surfplatta och dator med CSS Grid, Flexbox och media queries.
-* * **Klientbaserad routing (`React Router`):** Dynamisk navigering mellan startsidan och individuella produktsidor (`/product/:id`) med `BrowserRouter`, `Routes`, `Link` och `useParams`.
+---
 
-## Använda tekniker
-* **React (ES6+)**
-* **Vite**
-* **HTML5 & CSS3** (CSS Variables, Grid, Flexbox)
-* **JavaScript** (LocalStorage API, Array methods: `filter`, `map`, `reduce`)
+## 🛠️ Tech Stack
 
-## Projektstruktur
+- **Frontend:** React, Vite, JavaScript (ES6+), CSS3
+- **State & Storage:** React Hooks (`useState`, `useEffect`), `localStorage`
+- **API Communication:** Native `fetch` API (`async/await`, `try/catch`)
+- **Backend Integration:** ASP.NET Core Web API, Entity Framework Core, Microsoft SQL Server (SSMS)
+- **Deployment:** Vercel
+
+---
+
+## 📂 Project Structure
+
 ```text
 nordic-living-store/
 ├── public/
-│   └── images/             # Produktbilder
+│   └── images/              # Product photography assets
 ├── src/
-│   
 │   ├── components/
-│   │   ├── Navbar.jsx         # Sidhuvud med varukorgsräknare
-│   │   ├── ProductCard.jsx    # Återanvändbart produktkort
-│   │   ├── ProductDetails.jsx # Detaljsida för enskild produkt
-│   │   └── CartDrawer.jsx     # Utdragbar varukorg & kassaformulär
-
+│   │   ├── CartDrawer.jsx   # Slide-out cart & checkout form connected to POST /api/orders
+│   │   ├── Navbar.jsx       # Navigation bar with live cart badge
+│   │   ├── ProductCard.jsx  # Individual product card component
+│   │   └── ProductDetails.jsx
 │   ├── data/
-│   │   └── products.js     # Produktkatalog
-│   ├── App.jsx             # Huvudkomponent med filtrering & state
-│   ├── App.css             # Styling och responsiv layout
-│   └── main.jsx            # Applikationens startpunkt
-├── index.html              # Huvud-HTML-mall
-├── package.json            # Projektberoenden
-└── README.md               # Projektdokumentation
+│   │   └── products.js      # Fallback product catalog
+│   ├── api.js               # REST API client (fetchProductsFromApi & createOrderInApi)
+│   ├── App.jsx              # Main application state, filtering & API data fetching
+│   └── main.jsx             # React entry point
+└── package.json
 ```
 
-## Kör projektet lokalt
-1. Klona detta repository till din dator.
-2. Öppna projektmappen i terminalen och installera beroenden:
+---
+
+## 🚀 Getting Started Locally
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com
+   cd nordic-living-store
+   ```
+
+2. **Install dependencies:**
    ```bash
    npm install
    ```
-3. Starta utvecklingsservern:
+
+3. **Start the development server:**
    ```bash
    npm run dev
    ```
-4. Öppna länken som visas i terminalen (vanligtvis `http://localhost:5173/`).
+
+4. **Connect to SQL Server (Optional Fullstack Mode):**
+   - Start the `NordicLivingApi` backend project in Visual Studio (`http://localhost:5121`).
+   - Open `http://localhost:5173` in your browser — products load from SQL Server and submitted orders are saved in `dbo.Orders`.

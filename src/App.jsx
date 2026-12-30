@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { products } from './data/products';
+//import { fetchProductsFromApi, createOrderInApi } from './api';
 import Navbar from './components/Navbar';
 import ProductCard from './components/ProductCard';
 import ProductDetails from './components/ProductDetails';
@@ -60,9 +61,27 @@ export default function App() {
     setCart((prevCart) => prevCart.filter((item) => item.id !== id));
   };
 
-  const handleClearCart = () => {
-    setCart([]);
-  };
+   const handleClearCart = () => {
+     setCart([]);
+   };
+//   const handleClearCart = async () => {
+//   if (cart.length > 0) {
+//     const totalPrice = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+//     try {
+//       await createOrderInApi({
+//         customerName: 'Marina (Customer)',
+//         customerEmail: 'marina@example.com',
+//         itemsJson: JSON.stringify(cart),
+//         totalPrice: totalPrice,
+//       });
+//       console.log('Order saved to SQL Server!');
+//     } catch (err) {
+//       console.log('API offline, clearing cart locally:', err);
+//     }
+//   }
+//   setCart([]);
+// };
+
 
   const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
 

@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { createOrderInApi } from '../api';
+
 
 export default function CartDrawer({
   isOpen,
@@ -15,13 +17,34 @@ export default function CartDrawer({
   if (!isOpen) return null;
 
   const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+//---------------
+  // const handleCheckout = (e) => {
+  //   e.preventDefault();
+  //   if (!customerName.trim() || !customerEmail.trim()) return;
+  //   setOrderPlaced(true);
+  //   onClearCart();
+  // };
+//--
+const handleCheckout = async (e) => {
+  e.preventDefault();
+  if (!customerName.trim() || !customerEmail.trim()) return;
 
-  const handleCheckout = (e) => {
-    e.preventDefault();
-    if (!customerName.trim() || !customerEmail.trim()) return;
-    setOrderPlaced(true);
-    onClearCart();
-  };
+  try {
+    await createOrderInApi({
+      customerName: customerName.trim(),
+      customerEmail: customerEmail.trim(),
+      itemsJson: JSON.stringify(cart),
+      totalPrice: total,
+    });
+    console.log('Order saved to SQL Server!');
+  } catch (err) {
+    console.log('API offline, saving locally:', err);
+  }
+
+  setOrderPlaced(true);
+  onClearCart();
+};
+
 
   const handleCloseAll = () => {
     setOrderPlaced(false);
