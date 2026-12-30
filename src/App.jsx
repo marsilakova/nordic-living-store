@@ -6,12 +6,15 @@ import Navbar from './components/Navbar';
 import ProductCard from './components/ProductCard';
 import ProductDetails from './components/ProductDetails';
 import CartDrawer from './components/CartDrawer';
+import OrderHistoryModal from './components/OrderHistoryModal';
+
 import './App.css';
 
 export default function App() {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const [isOrdersOpen, setIsOrdersOpen] = useState(false);
 
   const [cart, setCart] = useState(() => {
     const saved = localStorage.getItem('nordic_living_cart');
@@ -88,7 +91,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <div className="app">
-        <Navbar cartCount={totalItems} onOpenCart={() => setIsCartOpen(true)} />
+        <Navbar cartCount={totalItems} onOpenCart={() => setIsCartOpen(true)} onOpenOrders={() => setIsOrdersOpen(true)} />
 
         <Routes>
           <Route
@@ -172,15 +175,25 @@ export default function App() {
           </div>
         </footer>
 
-        <CartDrawer
-          isOpen={isCartOpen}
-          onClose={() => setIsCartOpen(false)}
-          cart={cart}
-          onUpdateQty={handleUpdateQty}
-          onRemove={handleRemove}
-          onClearCart={handleClearCart}
-        />
+           <CartDrawer
+                isOpen={isCartOpen}
+                onClose={() => setIsCartOpen(false)}
+                cart={cart}
+                onUpdateQty={handleUpdateQty}
+                onRemove={handleRemove}
+                onClearCart={handleClearCart}
+              />
+
+            <OrderHistoryModal
+              isOpen={isOrdersOpen}
+              onClose={() => setIsOrdersOpen(false)}
+            />
+
+       
+
       </div>
     </BrowserRouter>
-  );
+  
+
+);
 }

@@ -24,3 +24,11 @@ export async function createOrderInApi(orderData) {
   }
   return await response.json();
 }
+// 3. Получить историю всех заказов из SQL Server (через C# Web API)
+export async function fetchOrdersFromApi() {
+  const response = await fetch(`${API_URL}/orders`);
+  if (!response.ok) {
+    throw new Error('Failed to fetch orders');
+  }
+  return await response.json();
+}
